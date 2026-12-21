@@ -131,6 +131,13 @@ export function ReceiptScannerModal({
         }),
       });
 
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          'Le scanner OCR nécessite un serveur backend actif (non disponible sur un hébergement statique comme GitHub Pages). Tu peux saisir les champs ci-dessous.'
+        );
+      }
+
       const data = (await response.json()) as OcrResult & { error?: string };
 
       if (!response.ok) {

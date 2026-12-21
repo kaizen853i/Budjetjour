@@ -44,6 +44,8 @@ export async function sendBrowserPushNotification(
     return false;
   }
 
+  const iconUrl = `${import.meta.env.BASE_URL}pwa-192x192.png`;
+
   try {
     if ('serviceWorker' in navigator) {
       const reg = await navigator.serviceWorker.getRegistration();
@@ -51,8 +53,8 @@ export async function sendBrowserPushNotification(
         await reg.showNotification(title, {
           body,
           tag,
-          icon: '/pwa-192x192.png',
-          badge: '/pwa-192x192.png',
+          icon: iconUrl,
+          badge: iconUrl,
           renotify: true,
         } as NotificationOptions);
         return true;
@@ -63,7 +65,7 @@ export async function sendBrowserPushNotification(
   }
 
   try {
-    new Notification(title, { body, tag, icon: '/pwa-192x192.png' });
+    new Notification(title, { body, tag, icon: iconUrl });
     return true;
   } catch {
     return false;
