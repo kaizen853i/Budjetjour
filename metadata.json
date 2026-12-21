@@ -1,0 +1,6 @@
+{
+  "name": "BudgetJour",
+  "description": "Application de budget mensuel qui calcule combien tu peux dépenser chaque jour sans casser ton mois, avec 16 devises, limites par catégorie, dépenses récurrentes, suivi sur 6 mois et sauvegarde par code.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
